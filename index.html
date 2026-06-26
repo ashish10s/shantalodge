@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHANTA RESTAURENT & LODGE</title>
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --surface: #ffffff;
+      --primary: #c0392b;
+      --dark: #2c3e50;
+      --text: #2c3e50;
+      --muted: #7f8c8d;
+      --shadow: 0 20px 45px rgba(44, 62, 80, 0.08);
+      --gradient-1: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+      --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-3: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes textGlow {
+      0%, 100% {
+        text-shadow: 0 0 5px rgba(192, 57, 43, 0);
+      }
+      50% {
+        text-shadow: 0 0 15px rgba(192, 57, 43, 0.4);
+      }
+    }
+
+    @keyframes underlineExpand {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -1000px 0;
+      }
+      100% {
+        background-position: 1000px 0;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(180deg, #f7f7f7 0%, #f0f2f5 100%);
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(192, 57, 43, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(102, 126, 234, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(192, 57, 43, 0.1);
+      animation: slideInDown 0.8s ease-out;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      gap: 16px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: right;
+      animation: fadeInRight 0.8s ease-out;
+    }
+
+    .owner-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .contact-detail {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .contact-detail a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(192, 57, 43, 0.3);
+    }
+
+    .contact-detail a:hover {
+      border-bottom-color: var(--primary);
+      color: #922b21;
+    }
+
+    .contact-detail span {
+      color: var(--muted);
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark);
+      animation: fadeInLeft 0.8s ease-out;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover span {
+      animation: textGlow 1.5s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.3s ease;
+      animation: fadeInDown 0.8s ease-out backwards;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:nth-child(1) { animation-delay: 0.1s; }
+    .nav-links a:nth-child(2) { animation-delay: 0.2s; }
+    .nav-links a:nth-child(3) { animation-delay: 0.3s; }
+    .nav-links a:nth-child(4) { animation-delay: 0.4s; }
+    .nav-links a:nth-child(5) { animation-delay: 0.5s; }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      background: var(--gradient-1),
+                  url('https://images.unsplash.com/photo-1520631013653-8e83cedf1bab?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: white;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px;
+      gap: 40px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 100%);
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      flex: 1;
+    }
+
+    .hero-image {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 280px;
+      animation: fadeInUp 1s ease-out 0.6s backwards;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+      display: block;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.05) rotateY(-5deg);
+      box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(192, 57, 43, 0.15) 100%);
+      border-radius: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-image:hover .hero-image-overlay {
+      opacity: 1;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.75rem, 5vw, 4.5rem);
+      letter-spacing: -2px;
+      animation: fadeInUp 1s ease-out;
+      line-height: 1.1;
+      font-weight: 900;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.1rem;
+      max-width: 520px;
+      color: rgba(255, 255, 255, 0.95);
+      animation: fadeInUp 1s ease-out 0.2s backwards;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .hero .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease-out 0.4s backwards;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      padding: 16px 28px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+      opacity: 0;
+      animation: none;
+    }
+
+    .button > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .button-primary {
+      background: white;
+      color: var(--dark);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .button:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .button:hover::before {
+      opacity: 1;
+    }
+
+    .button:active {
+      transform: translateY(-2px);
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      position: relative;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      max-width: 600px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(192, 57, 43, 0.3), transparent);
+    }
+
+    .section-title {
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+      letter-spacing: -1px;
+      animation: fadeInLeft 0.8s ease-out;
+      position: relative;
+      display: inline-block;
+      font-weight: 900;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 60px;
+      height: 6px;
+      background: var(--gradient-1);
+      border-radius: 3px;
+      animation: fadeInDown 0.6s ease-out backwards;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+      height: 4px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+      animation: underlineExpand 0.6s ease-out 0.3s backwards;
+    }
+
+    .grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    .info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .amenity-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 0.8s ease-out backwards;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      border: 2px solid rgba(192, 57, 43, 0.05);
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    .info-grid .card:nth-child(1) { animation-delay: 0.1s; }
+    .info-grid .card:nth-child(2) { animation-delay: 0.2s; }
+    .info-grid .card:nth-child(3) { animation-delay: 0.3s; }
+
+    .amenity-grid .card:nth-child(1) { animation-delay: 0.1s; }
+    .amenity-grid .card:nth-child(2) { animation-delay: 0.2s; }
+    .amenity-grid .card:nth-child(3) { animation-delay: 0.3s; }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 40px 80px rgba(44, 62, 80, 0.2);
+      border-color: rgba(192, 57, 43, 0.2);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+      filter: brightness(1);
+    }
+
+    .card:hover img {
+      transform: scale(1.1) rotate(1deg);
+      filter: brightness(1.1);
+    }
+
+    .card-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      transition: all 0.3s ease;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .card:hover .card-title {
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .card-text {
+      margin: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .highlight {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(192, 57, 43, 0.15) 0%, rgba(192, 57, 43, 0.08) 100%);
+      color: #c0392b;
+      font-weight: 800;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out backwards;
+      border: 2px solid rgba(192, 57, 43, 0.2);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .highlight:hover {
+      background: var(--gradient-1);
+      color: white;
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(192, 57, 43, 0.3);
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 32px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+      box-shadow: var(--shadow);
+      animation: fadeInUp 0.8s ease-out backwards;
+      transition: all 0.4s ease;
+      border: 2px solid rgba(192, 57, 43, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(192, 57, 43, 0.1) 0%, transparent 70%);
+      transition: all 0.6s ease;
+      border-radius: 50%;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 70px rgba(44, 62, 80, 0.15);
+      border-color: rgba(192, 57, 43, 0.15);
+    }
+
+    .contact-card:hover::before {
+      top: -30%;
+      right: -30%;
+    }
+
+    .contact-card h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--dark);
+      animation: fadeInDown 0.6s ease-out backwards;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      display: grid;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-list li {
+      animation: fadeInLeft 0.6s ease-out backwards;
+      transition: all 0.3s ease;
+      padding-left: 12px;
+      border-left: 4px solid rgba(192, 57, 43, 0.2);
+      padding: 8px 12px;
+      background: rgba(192, 57, 43, 0.02);
+      border-radius: 4px;
+    }
+
+    .contact-list li:hover {
+      transform: translateX(8px);
+      border-left-color: var(--primary);
+      background: rgba(192, 57, 43, 0.08);
+    }
+
+    .contact-list li:nth-child(1) { animation-delay: 0.1s; }
+    .contact-list li:nth-child(2) { animation-delay: 0.2s; }
+    .contact-list li:nth-child(3) { animation-delay: 0.3s; }
+
+    .contact-list span {
+      display: block;
+      font-weight: 800;
+      color: var(--dark);
+      transition: color 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .contact-list li:hover span {
+      color: var(--primary);
+    }
+
+    .map-wrapper {
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.4s ease;
+      border: 2px solid rgba(192, 57, 43, 0.1);
+      position: relative;
+    }
+
+    .map-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .map-wrapper:hover {
+      box-shadow: 0 30px 70px rgba(44, 62, 80, 0.2);
+      transform: translateY(-6px);
+      border-color: rgba(192, 57, 43, 0.2);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #16222a 0%, #1c2833 100%);
+      color: #dfe6e9;
+      padding: 40px 24px 50px;
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 10% 50%, rgba(192, 57, 43, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .footer p {
+      margin: 0;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+      position: relative;
+      z-index: 1;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .footer p:hover {
+      opacity: 1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      border: 2px solid rgba(192, 57, 43, 0.1);
+      animation: fadeInUp 0.8s ease-out backwards;
+    }
+
+    .gallery-item:nth-child(1) { animation-delay: 0.05s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.15s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.25s; }
+    .gallery-item:nth-child(6) { animation-delay: 0.3s; }
+
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+      opacity: 0;
+      animation: none;
+      z-index: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px) scale(1.05);
+      box-shadow: 0 40px 80px rgba(192, 57, 43, 0.3);
+      border-color: rgba(192, 57, 43, 0.3);
+    }
+
+    .gallery-item:hover::before {
+      opacity: 1;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-button {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid white;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      backdrop-filter: blur(5px);
+      transform: scale(0.8);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+
+    .gallery-item:hover .gallery-button {
+      transform: scale(1);
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .gallery-button:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 960px) {
+      .info-grid,
+      .amenity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        flex-direction: column;
+        gap: 30px;
+        padding: 60px 24px;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        min-width: auto;
+      }
+
+      .hero-image img {
+        max-height: 350px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: auto;
+        padding: 50px 16px;
+        flex-direction: column;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero-image img {
+        max-height: 250px;
+      }
+
+      .section {
+        padding: 50px 16px;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <span>Shanta</span> Restuarent & Lodge
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#map">Map</a>
+      </div>
+      <div class="contact-info">
+        <div class="owner-name">Shanta Management</div>
+        <div class="contact-detail"><span>📞</span><a href="tel:+9779713721835">+977 9713721835</a></div>
+        <div class="contact-detail"><span>✉️</span><a href="mailto:info@shantahotel.com">shahikavi107@gmail.com</a></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Welcome to Shanta Restaurent & Lodge</h1>
+        <p>हामीकहाँ अर्गानिक स्वादका परिकारहरू र घर जस्तै आरामदायी बस्नको राम्रो व्यवस्था छ! तपाईँको यात्रालाई अझ सहज र अविस्मरणीय बनाउन हामीलाई सेवाको मौका दिनुहोस्।</p>
+        <div class="hero-actions">
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="frontview.jpeg" alt="Luxury Hotel Room" />
+        <div class="hero-image-overlay"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">About Shanta Restaurent & Lodge</h2>
+      <div class="grid info-grid">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">आरामदायी कोठाहरू</h3>
+            <p class="card-text">भ्रमण र व्यापारिक दुवै बसाइका लागि डिजाइन गरिएका आधुनिक सुविधाहरू, आरामदायी ओछ्यान र उत्कृष्ट सजावटसहितका फराकिला कोठाहरूको आनन्द लिनुहोस्।</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">स्वादिष्ट भोजन</h3>
+            <p class="card-text">बिहानको खाजा (Breakfast), दिउँसोको खाना (Lunch), र रातीको खाना (Dinner) का लागि खुला रहने हाम्रो आफ्नै रेस्टुरेन्टमा ताजा स्थानीय परिकारहरू र अन्तर्राष्ट्रिय स्वादहरूको स्वाद लिनुहोस्।</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">नि:शुल्क कोठा सेवा</h3>
+            <p class="card-text">आर्थिक समस्या वा पैसाको अभाव भएका ग्राहकहरूका लागि हामी नि:शुल्क कोठा सेवा (Free Room Service) उपलब्ध गराउँछौँ। हाम्रा कर्मचारीहरू तपाईंलाई हरदम सहयोग गर्न तत्पर छन्।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="gallery">
+      <h2 class="section-title">Hotel Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('');">
+          <div class="gallery-overlay">
+            <button class="gallery-button">View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title">Contact Information</h2>
+      <div class="grid info-grid">
+        <div class="contact-card">
+          <h3>Reach Us</h3>
+          <ul class="contact-list">
+            <li><span>Phone</span>+977 9713721835</li>
+            <li><span>Email</span>shahikavi107@gmail.com</li>
+            <li><span>Address</span>Nepalgunj, Nepal</li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3>Opening Hours</h3>
+          <ul class="contact-list">
+            <li><span>Weekdays</span>7:00 AM - 11:00 PM</li>
+            <li><span>Weekends</span>8:00 AM - 12:00 AM</li>
+            <li><span>Reservations</span>Available 24/7</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="map" class="section">
+      <h2 class="section-title">Find Us</h2>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1079.6009711457389!2d81.63724202009871!3d28.066275338908266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399867729768f131%3A0xfe64b8ed67b80508!2sNepalgunj%20Bus%20Park(Main)!5e0!3m2!1sen!2snp!4v1782478680795!5m2!1sen!2snp%22%20width=%22600%22%20height=%22450%22%20style=%22border:0;%22%20allowfullscreen=%22%22%20loading=%22lazy%22%20referrerpolicy=%22strict-origin-when-cross-origin%22%3E%3C/iframe%3E" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Shanta Hotel and Lodge. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.style.animation = 'none';
+            setTimeout(() => {
+              target.style.animation = '';
+            }, 10);
+            window.location.hash = href;
+          }
+        }
+      });
+    });
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section, .card, .gallery-item').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
